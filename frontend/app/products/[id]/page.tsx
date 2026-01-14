@@ -1,0 +1,17 @@
+import { productsAPI } from '@/lib/api';
+import ProductDetail from '@/components/ProductDetail';
+import styles from './page.module.css';
+
+interface ProductDetailPageProps {
+  params: { id: string };
+}
+
+export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
+  const product = await productsAPI.getById(params.id);
+
+  return (
+    <div className={styles.container}>
+      <ProductDetail product={product} />
+    </div>
+  );
+}
