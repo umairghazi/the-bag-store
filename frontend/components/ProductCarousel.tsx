@@ -17,7 +17,7 @@ export default function ProductCarousel({ products }: ProductCarouselProps) {
           <div className={styles.productFImage}>
             <Link href={`/products/${product._id}`}>
               <Image
-                src={product.image.startsWith('http') ? product.image : `http://localhost:3001${product.image}`}
+                src={product?.image?.startsWith('http') ? product?.image : `http://localhost:3001${product.image}`}
                 alt={product.name}
                 width={300}
                 height={300}

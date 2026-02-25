@@ -27,6 +27,7 @@ export const createProduct = async (req: Request, res: Response): Promise<void> 
     const productData = {
       quantity: parseInt(req.body.quantity) || 0,
       model: req.body.model || '',
+      image: req.body.image || '',
       price: parseFloat(req.body.price) || 0,
       discount: parseFloat(req.body.discount) || 0,
       name: req.body.name || '',
@@ -75,6 +76,7 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
     const productData: any = {};
     if (req.body.quantity !== undefined) productData.quantity = parseInt(req.body.quantity);
     if (req.body.model) productData.model = req.body.model;
+    if (req.body.image !== undefined) productData.image = req.body.image;
     if (req.body.price !== undefined) productData.price = parseFloat(req.body.price);
     if (req.body.discount !== undefined) productData.discount = parseFloat(req.body.discount);
     if (req.body.name) productData.name = req.body.name;

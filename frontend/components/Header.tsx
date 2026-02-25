@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useAuthStore } from '@/store/authStore';
 import { useCartStore } from '@/store/cartStore';
 import { useEffect } from 'react';
+import Cookies from 'js-cookie';
 import styles from './Header.module.css';
 
 export default function Header() {
@@ -12,7 +13,11 @@ export default function Header() {
 
   useEffect(() => {
     checkAuth();
-    getCartCount();
+    // Avoid a guaranteed 401 on initial load for logged-out users.
+    // If a token exists (returning user), we can safely fetch the cart count.
+    if (Cookies.get('token')) {
+      getCartCount();
+    }
   }, [checkAuth, getCartCount]);
 
   return (
@@ -32,9 +37,6 @@ export default function Header() {
               </li>
               <li>
                 <Link href="/about">About</Link>
-              </li>
-              <li>
-                <Link href="/register">Sign Up</Link>
               </li>
               <li>
                 <Link href="/cart">

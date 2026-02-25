@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import Cookies from 'js-cookie';
 import { User } from '@/types';
 import { authAPI } from '@/lib/api';
 
@@ -54,8 +55,44 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   checkAuth: () => {
-    // Token check is done via API interceptor
-    // This can be extended to verify token validity
-    set({ isLoading: false });
+    const token = Cookies.get('token');
+
+    if (!token) {
+      set({
+        user: null,
+        isAuthenticated: false,
+        isLoading: false,
+      });
+      return;
+    }
+
+    try {
+      const parts = token.split('.');
+      if (parts.length !== 3) {
+        throw new Error('Invalid token format');
+      }
+
+      const payload = JSON.parse(atob(parts[1]));
+
+      const user: User = {
+        id: payload.userId,
+        email: payload.email,
+        firstName: payload.firstName || '',
+        lastName: payload.lastName || '',
+        role: payload.role,
+      };
+
+      set({
+        user,
+        isAuthenticated: true,
+        isLoading: false,
+      });
+    } catch {
+      set({
+        user: null,
+        isAuthenticated: false,
+        isLoading: false,
+      });
+    }
   },
 }));

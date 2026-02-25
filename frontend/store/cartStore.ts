@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { cartAPI } from '@/lib/api';
 import { CartItem } from '@/types';
+import Cookies from 'js-cookie';
 
 interface CartState {
   items: CartItem[];
@@ -69,6 +70,11 @@ export const useCartStore = create<CartState>((set, get) => ({
 
   getCartCount: async () => {
     try {
+      const token = Cookies.get('token');
+      if (!token) {
+        set({ totalItems: 0 });
+        return 0;
+      }
       const response = await cartAPI.getCount();
       set({ totalItems: response.total });
       return response.total;

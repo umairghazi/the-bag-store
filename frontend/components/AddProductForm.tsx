@@ -15,13 +15,13 @@ export default function AddProductForm({ product, onClose, onSuccess }: AddProdu
   const [formData, setFormData] = useState({
     name: '',
     model: '',
+    image: '',
     price: '',
     discount: '',
     quantity: '',
     description: '',
     url: '',
   });
-  const [image, setImage] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -30,6 +30,7 @@ export default function AddProductForm({ product, onClose, onSuccess }: AddProdu
       setFormData({
         name: product.name,
         model: product.model,
+        image: product.image,
         price: product.price.toString(),
         discount: product.discount.toString(),
         quantity: product.quantity.toString(),
@@ -46,34 +47,16 @@ export default function AddProductForm({ product, onClose, onSuccess }: AddProdu
     });
   };
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setImage(e.target.files[0]);
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
 
     try {
-      // const data = new FormData();
-      // data.append('name', formData.name);
-      // data.append('model', formData.model);
-      // data.append('price', formData.price);
-      // data.append('discount', formData.discount);
-      // data.append('quantity', formData.quantity);
-      // data.append('description', formData.description);
-      // if (formData.url) {
-      //   data.append('url', formData.url);
-      // }
-      // if (image) {
-      //   data.append('image', image);
-      // }
       const data = {
         name: formData.name,
         model: formData.model,
+        image: formData.image,
         price: formData.price,
         discount: formData.discount,
         quantity: formData.quantity,
@@ -122,6 +105,19 @@ export default function AddProductForm({ product, onClose, onSuccess }: AddProdu
               id="model"
               name="model"
               value={formData.model}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label htmlFor="image">Image URL / Path</label>
+            <input
+              type="text"
+              id="image"
+              name="image"
+              placeholder="https://… or /uploads/…"
+              value={formData.image}
               onChange={handleChange}
               required
             />
@@ -191,18 +187,6 @@ export default function AddProductForm({ product, onClose, onSuccess }: AddProdu
               onChange={handleChange}
             />
           </div>
-{/* 
-          <div className={styles.formGroup}>
-            <label htmlFor="image">Product Image {product && '(leave empty to keep current)'}</label>
-            <input
-              type="file"
-              id="image"
-              name="image"
-              accept="image/*"
-              onChange={handleImageChange}
-              required={!product}
-            />
-          </div> */}
 
           {error && <div className={styles.error}>{error}</div>}
 

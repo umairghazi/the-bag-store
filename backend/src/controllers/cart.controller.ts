@@ -27,8 +27,8 @@ export const getCart = async (req: Request, res: Response): Promise<void> => {
       const product = await db.collection<Product>('products').findOne({ _id: item.productId });
       
       if (product) {
-        const actualPrice = product.price;
-        const discount = product.discount || 0;
+        const actualPrice = product?.price || 0;
+        const discount = product?.discount || 0;
         const discountedPrice = actualPrice - actualPrice * (discount / 100);
         const subtotal = discountedPrice * item.quantity;
 

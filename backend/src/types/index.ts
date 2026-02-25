@@ -15,7 +15,7 @@ export interface Product {
   _id?: ObjectId;
   quantity: number;
   model: string;
-  // image?: string;
+  image: string;
   price: number;
   discount: number;
   ordered: number;

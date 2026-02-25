@@ -15,7 +15,7 @@ export const registerSchema = z.object({
 export const productSchema = z.object({
   quantity: z.number().int().min(0),
   model: z.string().min(1),
-  // image: z.string().min(1),
+  image: z.string().min(1),
   price: z.number().positive(),
   discount: z.number().min(0).max(100),
   name: z.string().min(1),
